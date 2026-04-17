@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "NetFlowFrontend": {
+    "ZenmasterFrontend": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -21,8 +21,8 @@
             "assets": [
               {
                 "glob": "**/*",
-    "input": "src/assets",
-    "output": "assets/"
+                "input": "src/assets",
+                "output": "assets/"
               }
             ],
             "styles": [
@@ -57,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "NetFlowFrontend:build:production"
+              "buildTarget": "ZenmasterFrontend:build:production"
             },
             "development": {
-              "buildTarget": "NetFlowFrontend:build:development"
+              "buildTarget": "ZenmasterFrontend:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -79,8 +79,8 @@
             "assets": [
               {
                 "glob": "**/*",
-    "input": "src/assets",
-    "output": "assets/"
+                "input": "src/assets",
+                "output": "assets/"
               }
             ],
             "styles": [

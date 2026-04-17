@@ -5,7 +5,7 @@ import { catchError, map } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private apiUrl = 'http://localhost/NetFlow/NetFlowBackend/api'; // <- dein PHP Backend
+  private apiUrl = 'http://localhost/Zenmaster/ZenmasterBackend/api'; // <- dein PHP Backend
 
   constructor(private http: HttpClient) { }
 
