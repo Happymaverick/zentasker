@@ -1,0 +1,156 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  background: #000;
+}
+
+body::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+body {
+  scrollbar-width: none;
+}
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+}
+
+/* 🪐 Galaxy Background Fix */
+app-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 🌌 Hauptlayout */
+.hero-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* 🚀 Sidebar Navigation */
+.sidebar {
+  position: fixed;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem; /* Abstand zwischen Buttons erhöht */
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 1px solid rgba(0, 255, 255, 0.15);
+  padding: 1.5rem 1rem;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.05);
+  width: 9rem;
+  align-items: center;
+}
+
+/* 🧭 Navigation Buttons */
+.nav-btn {
+  width: 100%;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 10px;
+  color: #00ffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.6rem 0;
+  letter-spacing: 0.5px;
+  transition: all 0.25s ease;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.05);
+}
+
+.nav-btn:hover {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: rgba(0, 255, 255, 0.25);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+.sidebar {
+  animation: floatSidebar 6s ease-in-out infinite;
+}
+
+@keyframes floatSidebar {
+  0% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-52%) translateX(1px); }
+  100% { transform: translateY(-50%) translateX(0); }
+}
+
+
+/* 🌍 Sprachwahl unten links */
+.lang-select {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  z-index: 15;
+}
+
+.lang-select button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  color: #00ffff;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+}
+
+.lang-select button:hover {
+  background: rgba(0, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* 📜 Scroll Container */
+.scroll-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* 🌠 Jede Sektion nimmt gesamten Viewport ein */
+.full-section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 10rem;
+  box-sizing: border-box;
+}

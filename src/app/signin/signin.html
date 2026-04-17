@@ -1,0 +1,62 @@
+<section class="signup-section">
+  <div class="signup-container">
+    <h1 class="signup-title">Create Account</h1>
+    <p class="signup-subtitle">Join the flow and start your digital journey.</p>
+
+    <form class="signup-form">
+      <div class="form-group-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" required placeholder="John" />
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" required placeholder="Doe" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Your E-Mail</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com" />
+      </div>
+
+      <div class="form-group password-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" name="password" required placeholder="••••••••" />
+          <button type="button" class="toggle-password" (click)="togglePassword()">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group password-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            required
+            placeholder="••••••••"
+          />
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label class="remember">
+          <input type="checkbox" required />
+          <span>I agree to the <a href="#">Terms & Privacy</a></span>
+        </label>
+      </div>
+
+      <button type="submit" class="signup-btn">Create Account</button>
+    </form>
+
+    <p class="login-text">
+      Already have an account?
+      <a  (click)="goToLogin($event)" class="login-link">Sign in</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,82 @@
+.home-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 2rem;
+}
+
+.home-content {
+  max-width: 900px;
+  color: #e0e0e0;
+}
+
+.home-content h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.home-content span {
+  color: #00e5ff;
+  text-shadow: 0 0 20px rgba(0,229,255,0.8);
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #bbb;
+  margin-bottom: 2rem;
+}
+
+/* BUTTONS */
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.primary-btn {
+  background: #00e5ff;
+  border: none;
+  padding: 0.8rem 2rem;
+  color: black;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  box-shadow: 0 0 20px #00e5ff;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid #00e5ff;
+  color: #00e5ff;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.05);
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 150px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-box h2 {
+  color: #00e5ff;
+}

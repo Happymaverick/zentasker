@@ -1,0 +1,200 @@
+<div class="dashboard" *ngIf="user">
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <h1>Welcome <span>{{ user.firstname }}</span></h1>
+
+    <div class="project-switcher">
+      <select [(ngModel)]="currentProjectId" (change)="switchProject()">
+        <option *ngFor="let p of projects" [value]="p.id">
+          {{ p.name }}
+        </option>
+      </select>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card glow clickable" (click)="openOpenTasksModal()">
+      <h2>{{ dashboard?.stats?.open || 0 }}</h2>
+      <p>Open Tasks</p>
+    </div>
+
+    <div class="stat-card glow clickable" (click)="openHistoryModal()">
+      <h2>{{ dashboard?.stats?.done || 0 }}</h2>
+      <p>Completed</p>
+    </div>
+
+    <div class="stat-card glow clickable" (click)="openNextDeadlineModal()">
+      <h2>
+        {{ dashboard?.stats?.deadline ? (dashboard.stats.deadline | date:'MMM d') : '—' }}
+      </h2>
+      <p>Next Deadline</p>
+    </div>
+
+    <div class="stat-card glow">
+      <h2>{{ recentTasks.length }}</h2>
+      <p>Active Tasks</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-grid">
+    <div class="card glass">
+      <h3>Progress</h3>
+      <canvas #progressCanvas></canvas>
+    </div>
+
+    <div class="card glass">
+      <h3>Activity</h3>
+      <canvas #activityCanvas></canvas>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom-grid">
+
+    <!-- UPCOMING -->
+    <div class="widget glass">
+      <h3>Upcoming Deadlines</h3>
+
+      <div *ngFor="let task of upcomingTasks" class="deadline-item" (click)="openTaskDetail(task)">
+        <div class="deadline-date">
+          {{ task.deadline | date:'MMM d' }}
+        </div>
+
+        <div class="deadline-info">
+          <p>{{ task.title }}</p>
+          <small>{{ getDaysLeft(task.deadline) }} days left</small>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RECENT -->
+    <div class="widget glass">
+      <h3>Recent Tasks</h3>
+
+      <div *ngFor="let task of recentTasks" class="task-item" (click)="openTaskDetail(task)">
+
+        <div class="task-left">
+          <p>{{ task.title }}</p>
+          <small>{{ formatDeadline(task.deadline) }}</small>
+        </div>
+
+        <div class="status-badge" [ngClass]="task.status">
+          {{ task.status }}
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="widget glass">
+      <h3>Quick Actions</h3>
+      <button (click)="openModal()">+ Create Task</button>
+      <button (click)="reloadDashboard()">⟳ Refresh</button>
+    </div>
+
+  </div>
+
+  <!-- TASK DETAIL MODAL -->
+  <div class="modal-overlay" *ngIf="selectedTask" (click)="closeTaskDetail()">
+    <div class="modal glass" (click)="$event.stopPropagation()">
+      <h2>{{ selectedTask.title }}</h2>
+
+      <p>{{ selectedTask.description || 'No description' }}</p>
+
+      <p><strong>Status:</strong> {{ selectedTask.status }}</p>
+      <p><strong>Deadline:</strong> {{ selectedTask.deadline | date:'fullDate' }}</p>
+
+      <div class="modal-actions">
+        <button *ngIf="selectedTask.status !== 'done'" (click)="markAsDone(selectedTask)">
+          Mark as Done
+        </button>
+
+        <button *ngIf="selectedTask.status !== 'done'" (click)="startEditTask()">
+          Edit
+        </button>
+
+        <button (click)="closeTaskDetail()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="modal-overlay" *ngIf="showHistoryModal" (click)="closeHistoryModal()">
+    <div class="modal glass" (click)="$event.stopPropagation()">
+
+      <h2>Completed Tasks</h2>
+
+      <div *ngFor="let task of completedTasks" class="task-item done-history">
+        <p>{{ task.title }}</p>
+        <small>{{ task.deadline | date:'MMM d' }}</small>
+      </div>
+
+      <button (click)="closeHistoryModal()">Close</button>
+
+    </div>
+  </div>
+
+  <!-- CREATE TASK -->
+  <div class="modal-overlay" *ngIf="showTaskModal" (click)="closeModal()">
+    <div class="modal glass" (click)="$event.stopPropagation()">
+
+      <h2>{{ isEditMode ? 'Update Task' : 'Create Task' }}</h2>
+
+      <form (ngSubmit)="isEditMode ? updateTask() : submitTask()">
+        <input [(ngModel)]="newTask.title" name="title" placeholder="Title" required>
+        <textarea [(ngModel)]="newTask.description" name="description"></textarea>
+
+        <select [(ngModel)]="newTask.status" name="status">
+          <option value="open">Open</option>
+          <option value="in_progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+
+        <input type="date" [(ngModel)]="newTask.deadline" name="deadline">
+
+        <button type="submit">
+          {{ isEditMode ? 'Update Task' : 'Create Task' }}
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showOpenTasksModal" (click)="closeOpenTasksModal()">
+    <div class="modal glass" (click)="$event.stopPropagation()">
+
+      <h2>Open Tasks</h2>
+
+      <div *ngFor="let task of openTasks" class="task-item" (click)="openTaskDetail(task); closeOpenTasksModal()">
+        <p>{{ task.title }}</p>
+        <small>{{ formatDeadline(task.deadline) }}</small>
+      </div>
+
+      <button (click)="closeOpenTasksModal()">Close</button>
+
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showNextDeadlineModal" (click)="closeNextDeadlineModal()">
+    <div class="modal glass" (click)="$event.stopPropagation()">
+
+      <h2>Next Task</h2>
+
+      <div *ngIf="nextTask">
+        <p><strong>{{ nextTask.title }}</strong></p>
+        <small>{{ nextTask.deadline | date:'fullDate' }}</small>
+      </div>
+
+      <button (click)="closeNextDeadlineModal()">Close</button>
+
+    </div>
+  </div>
+
+</div>

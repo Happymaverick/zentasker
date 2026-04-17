@@ -1,0 +1,52 @@
+<section class="login-section">
+  <div class="login-container">
+    <h1 class="login-title">Welcome back</h1>
+    <p class="login-subtitle">Sign in to continue your journey through the flow.</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+
+      <div class="form-group">
+        <label for="email">Your E-Mail</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email"
+          placeholder="you@example.com" />
+      </div>
+
+      <div class="form-group password-group">
+        <label for="password">Password</label>
+        <div class="password-wrapper">
+          <input 
+            [type]="showPassword ? 'text' : 'password'" 
+            id="password" 
+            formControlName="password"
+            placeholder="••••••••" />
+          
+          <button type="button" (click)="togglePassword()" class="toggle-password">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label class="remember">
+          <input type="checkbox" formControlName="remember" />
+          <span>Remember Me</span>
+        </label>
+        <a href="#" class="forgot">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="isLoading">
+        {{ isLoading ? 'Loading...' : 'Login' }}
+      </button>
+    </form>
+
+    <p *ngIf="message">{{ message }}</p>
+
+    <p class="signup-text">
+      Don’t have an account? 
+      <a (click)="goToSignUp($event)" class="signup-link">Sign up</a>
+    </p>
+  </div>
+</section>

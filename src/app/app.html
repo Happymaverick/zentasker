@@ -1,0 +1,39 @@
+<app-background></app-background>
+<div class="hero-container">
+@if (!isLoggedIn){
+
+  <nav class="sidebar">
+    <button class="nav-btn" (click)="scrollTo('home')">{{ translate.translate('HOME') }}</button>
+    <button class="nav-btn" (click)="scrollTo('about')">{{ translate.translate('ABOUT') }}</button>
+    <button class="nav-btn" (click)="scrollTo('roadmap')">{{ translate.translate('ROADMAP') }}</button>
+    <button class="nav-btn" (click)="scrollTo('contact')">{{ translate.translate('CONTACT') }}</button>
+    <button class="nav-btn" (click)="scrollTo('login')">{{ translate.translate('LOGIN') }}</button>
+  </nav>
+
+  <!-- Sprachumschalter unten -->
+  <div class="lang-select">
+    <button (click)="switchLanguage('en')">EN</button>
+    <button (click)="switchLanguage('de')">DE</button>
+  </div>
+}
+
+
+  @if (isLoggedIn) {
+  <app-user-dashboard></app-user-dashboard>
+} @else {
+  <main class="scroll-content">
+    <section id="home" class="full-section"><app-home></app-home></section>
+    <section id="about" class="full-section"><app-about></app-about></section>
+    <section id="roadmap" class="full-section"><app-roadmap></app-roadmap></section>
+    <section id="contact" class="full-section"><app-contact></app-contact></section>
+
+    <section id="login" class="full-section">
+      @if (showLogin) {
+        <app-login (switchToSignup)="toggleSignIn()"></app-login>
+      } @else {
+        <app-signin (switchToLogin)="toggleLogin()"></app-signin>
+      }
+    </section>
+  </main>
+}
+</div>
