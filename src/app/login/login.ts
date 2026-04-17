@@ -28,8 +28,8 @@ export class Login {
     private router: Router
   ) {
     this.loginForm = this.fb.group({
-      email: ['maverickbussmann@gmail.com', [Validators.required, Validators.email]],
-      password: ['Microsoft2014!', [Validators.required, Validators.minLength(6)]],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
       remember: [false]
     });
   }
@@ -57,12 +57,11 @@ export class Login {
     this.isLoading = true;
     this.message = '';
 
-    console.log('SENDING:', this.loginForm.value);
-
-    this.auth.login(this.loginForm.value).subscribe({
+    this.auth.login({
+      email: this.loginForm.value.email,
+      password: this.loginForm.value.password
+    }).subscribe({
       next: (res: any) => {
-
-        console.log('RESPONSE:', res);
 
         if (res.success && res.token) {
 
